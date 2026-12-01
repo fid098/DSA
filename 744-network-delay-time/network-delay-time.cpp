@@ -69,6 +69,10 @@ public:
             auto [time, node] = pq.top(); 
             pq.pop();
 
+            if (time > distance_fk[node]){
+                continue;
+            }
+
             for (auto [t, taken] : adj[node]){
                 if (distance_fk[t] <= time + taken){
                     continue;
