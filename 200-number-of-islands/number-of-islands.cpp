@@ -1,22 +1,32 @@
 class Solution {
-private: 
-    void dfs(int r, int c, std::vector<std::vector<bool>>& visited, int ROWS, int COLS, std::vector<std::vector<char>>& grid){
-        if (r < 0 || c < 0 || r >= ROWS || c >= COLS || visited[r][c] == true){
-            return;
+private:
+    void bfs(int r, int c, vector<vector<char>>& grid, std::vector<std::vector<bool>>& visited, int ROWS, int COLS){
+        std::vector<std::pair<int, int>> directions{{1,0}, {0,1}, {-1,0}, {0,-1}};
+        std::queue<std::pair<int, int>> q;
+
+        q.push({r, c});
+        while (!q.empty()){
+            auto [r, c] = q.front();
+            q.pop();
+
+            for (const auto& [dr, dc] : directions){
+                int nr = r + dr;
+                int nc = c + dc;
+
+                if (nr < 0 || nc < 0 || nr >= ROWS || nc >= COLS || visited[nr][nc] == true){
+                    continue;
+                }
+
+                if (grid[nr][nc] == '0'){
+                    continue;
+                }
+
+                visited[nr][nc] = true;
+                q.push({nr, nc});
+            }
         }
-
-        if (grid[r][c] == '0'){
-            return;
-        }
-
-        visited[r][c] = true;
-
-        dfs(r + 1, c, visited, ROWS, COLS, grid);
-        dfs(r - 1, c, visited, ROWS, COLS, grid);
-        dfs(r, c + 1, visited, ROWS, COLS, grid);
-        dfs(r, c - 1, visited, ROWS, COLS, grid);
-
         return;
+        
     }
 public:
     int numIslands(vector<vector<char>>& grid) {
@@ -30,7 +40,8 @@ public:
             for (int c {}; c < COLS; c++){
                 if (grid[r][c] == '1' && visited[r][c] == false){
                     num_islands++;
-                    dfs(r, c, visited, ROWS, COLS, grid);
+                    visited[r][c] = true;
+                    bfs(r, c, grid, visited, ROWS, COLS);
                 }
             }
         }
