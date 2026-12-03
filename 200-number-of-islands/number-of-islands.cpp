@@ -1,6 +1,6 @@
 class Solution {
 private:
-    void bfs(int r, int c, vector<vector<char>>& grid, std::vector<std::vector<bool>>& visited, int ROWS, int COLS){
+    void bfs(int r, int c, vector<vector<char>>& grid, int ROWS, int COLS){
         std::vector<std::pair<int, int>> directions{{1,0}, {0,1}, {-1,0}, {0,-1}};
         std::queue<std::pair<int, int>> q;
 
@@ -13,7 +13,7 @@ private:
                 int nr = r + dr;
                 int nc = c + dc;
 
-                if (nr < 0 || nc < 0 || nr >= ROWS || nc >= COLS || visited[nr][nc] == true){
+                if (nr < 0 || nc < 0 || nr >= ROWS || nc >= COLS || grid[nr][nc] == '0'){
                     continue;
                 }
 
@@ -21,7 +21,7 @@ private:
                     continue;
                 }
 
-                visited[nr][nc] = true;
+                grid[nr][nc] = '0';
                 q.push({nr, nc});
             }
         }
@@ -33,15 +33,14 @@ public:
         int ROWS = grid.size();
         int COLS = grid[0].size();
 
-        std::vector<std::vector<bool>> visited(ROWS, std::vector<bool>(COLS, false));
         int num_islands {};
 
         for (int r {}; r < ROWS; r++){
             for (int c {}; c < COLS; c++){
-                if (grid[r][c] == '1' && visited[r][c] == false){
+                if (grid[r][c] == '1'){
                     num_islands++;
-                    visited[r][c] = true;
-                    bfs(r, c, grid, visited, ROWS, COLS);
+                    grid[r][c] = '0';
+                    bfs(r, c, grid, ROWS, COLS);
                 }
             }
         }
