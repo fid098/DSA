@@ -1,49 +1,42 @@
 class Solution {
+private: 
+    void dfs(int r, int c, std::vector<std::vector<bool>>& visited, int ROWS, int COLS, std::vector<std::vector<char>>& grid){
+        if (r < 0 || c < 0 || r >= ROWS || c >= COLS || visited[r][c] == true){
+            return;
+        }
+
+        if (grid[r][c] == '0'){
+            return;
+        }
+
+        visited[r][c] = true;
+
+        dfs(r + 1, c, visited, ROWS, COLS, grid);
+        dfs(r - 1, c, visited, ROWS, COLS, grid);
+        dfs(r, c + 1, visited, ROWS, COLS, grid);
+        dfs(r, c - 1, visited, ROWS, COLS, grid);
+
+        return;
+    }
 public:
     int numIslands(vector<vector<char>>& grid) {
         int ROWS = grid.size();
         int COLS = grid[0].size();
-        std::queue<std::pair<int, int>> q;
 
-        int num_islands {0};
         std::vector<std::vector<bool>> visited(ROWS, std::vector<bool>(COLS, false));
+        std::vector<std::pair<int, int>> directions{{1,0}, {0,1}, {-1,0}, {0,-1}};
+        int num_islands {};
 
-        std::vector<std::pair<int, int>> directions{{0, 1}, {1, 0}, {-1, 0}, {0, -1}};
-
-
-        for (int row {0}; row < ROWS; row++){
-            for (int col {0}; col < COLS; col++){
-                if (grid[row][col] == '1' && visited[row][col] == false){
-                    num_islands += 1;
-                    q.push({row, col});
-                    visited[row][col] = true;
-
-                    while (!q.empty()){
-                    int n = q.size();
-                    for (int i {}; i < n; i++){
-                        auto [r, c] = q.front();
-                        q.pop();
-                        
-                        for (auto [dr, dc] : directions){
-                            int nr = r + dr;
-                            int nc = c + dc;
-
-                            if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS){
-                                continue;
-                            }
-
-                            if (grid[nr][nc] == '1' && visited[nr][nc] == false){
-                                q.push({nr, nc});
-                                visited[nr][nc] = true;
-                            }
-                        }
-
-                    }
-                }
+        for (int r {}; r < ROWS; r++){
+            for (int c {}; c < COLS; c++){
+                if (grid[r][c] == '1' && visited[r][c] == false){
+                    num_islands++;
+                    dfs(r, c, visited, ROWS, COLS, grid);
                 }
             }
         }
-        
+
         return num_islands;
+
     }
 };
