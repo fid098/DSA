@@ -14,14 +14,13 @@ public:
 
             "abcde", goal = "cdeab"
             abcdeabcde
-            r
-
-
+            l   r
         */
+
         if (s.size() != goal.size()){
             return false;
         }
-
+        
         std::string comp = s + s;
         for (int right {}; right < comp.size(); right++){
             if (comp.substr(right, goal.size()) == goal){
