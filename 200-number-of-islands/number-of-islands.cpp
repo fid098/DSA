@@ -24,7 +24,6 @@ public:
         int COLS = grid[0].size();
 
         std::vector<std::vector<bool>> visited(ROWS, std::vector<bool>(COLS, false));
-        std::vector<std::pair<int, int>> directions{{1,0}, {0,1}, {-1,0}, {0,-1}};
         int num_islands {};
 
         for (int r {}; r < ROWS; r++){
