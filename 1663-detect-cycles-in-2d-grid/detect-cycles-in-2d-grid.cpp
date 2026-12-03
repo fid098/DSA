@@ -1,35 +1,26 @@
 class Solution {
-    std::vector<std::pair<int, int>> directions {{1,0}, {0,1}, {-1,0}, {0,-1}};
-private:
-    bool dfs(int r, int c, int prevr, int prevc, vector<vector<char>>& grid, std::vector<std::vector<bool>>& visited){
-        visited[r][c] = true;
-        for (const auto& [dr, dc] : directions){
-            int nr = r + dr;
-            int nc = c + dc;
-            if (nr < 0 || nc < 0 || nr >= grid.size() || nc >= grid[0].size()){
-                //if out of bounds continue to another directon
-                continue;
-            }
-            if (grid[nr][nc] != grid[r][c]){
-                //if not the same letter continue
-                continue;
-            }
-            if (prevr == nr && prevc == nc){
-                //if we are going back to where we just where continue
-                continue;
-            }
-            if (visited[nr][nc] == true && (prevr != nr && prevc != nc)){
-                //if in visited but not the parent, this is a cycle
-                return true;
-            }
-            if (dfs(nr, nc, r, c, grid, visited)){
-                //if we do this for the next positions and there is a cycle, return true
-                return true;
-            }
+    std::vector<int> parent, size;
+    int find(int x){
+        if (parent[x] != x){
+            parent[x] = find(parent[x]);
         }
-
-        return false;
+        return parent[x];
     }
+
+    bool unite(int x, int y){
+        int rx = find(x);
+        int ry = find(y);
+        if (rx == ry){
+            return false;
+        }
+        if (size[rx] < size[ry]){
+            swap(rx, ry);
+        }
+        parent[ry] = rx;
+        size[rx] += size[ry];
+        return true;
+    }
+
 public:
     bool containsCycle(vector<vector<char>>& grid) {
         /*
@@ -52,19 +43,27 @@ public:
             for every cell unite them with its down and right neighbours, if it returns false then its already in the same set, therefore we have a cycle
 
         */
-
         int ROWS = grid.size();
         int COLS = grid[0].size();
-        std::vector<std::vector<bool>> visited(ROWS, std::vector<bool>(COLS, false));
+
+        parent.resize(ROWS * COLS);
+        size.resize(ROWS * COLS, 1);
+        iota(parent.begin(), parent.end(), 0);
 
         for (int r {}; r < ROWS; r++){
             for (int c {}; c < COLS; c++){
-                if (visited[r][c] == false && dfs(r, c, -1, -1, grid, visited)){
+                int id = r * COLS + c;
+                if ((r + 1) < ROWS && grid[r][c] == grid[r+1][c] && !unite(id, id + COLS)){
+                    return true;
+                }
+                if ((c + 1) < COLS && grid[r][c] == grid[r][c+1] && !unite(id, id + 1)){
                     return true;
                 }
             }
         }
 
         return false;
+
     }
+    
 };
