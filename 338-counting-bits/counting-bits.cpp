@@ -1,18 +1,17 @@
 class Solution {
 public:
     vector<int> countBits(int n) {
-        std::vector<int> res(n+1);
+        std::vector<int> dp(n+1, 0);
+        int offset = 1;
 
-        for (int i{}; i <= n; i++){
-            int n = i;
-            int ans = 0;
-            while (n){
-                ans += n & 1;
-                n = n >> 1;
+        for (int i = 1; i <= n; i++){
+            if (i == offset * 2){
+                offset *= 2;
             }
-            res[i] = ans; 
+
+            dp[i] = 1 + dp[i - offset];
         }
 
-        return res;
+        return dp;
     }
 };
