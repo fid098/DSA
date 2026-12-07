@@ -21,7 +21,15 @@ public:
             o(n) average, o(n^2) worst case
         */
 
-        std::sort(nums.begin(), nums.end());
-        return nums[nums.size() - k];
+        std::priority_queue<int, std::vector<int>> maxh;
+        for (int num : nums){
+            maxh.push(num);
+        }
+
+        for (int i = 1; i < k; i++){
+            maxh.pop();
+        }
+
+        return maxh.top();
     }
 };
