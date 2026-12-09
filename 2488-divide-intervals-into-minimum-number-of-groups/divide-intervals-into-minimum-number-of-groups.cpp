@@ -21,11 +21,6 @@ public:
             the minimum number of groups needed is basically the max number of groups overlapping at any point;
 
         */
-
-        if (intervals.size() == 1){
-            return 1;
-        }
-
         std::vector<std::pair<int, int>> events;
         for (auto entry : intervals){
             events.push_back({entry[0], +1});
