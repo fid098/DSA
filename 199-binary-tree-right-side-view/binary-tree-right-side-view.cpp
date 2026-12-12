@@ -15,19 +15,21 @@ public:
         if (!root){
             return {};
         }
-        
+
         std::vector<int> result;
         std::queue<TreeNode*> q;
         q.push(root);
 
         while (!q.empty()){
             int n = q.size();
-            std::vector<int> level;
             for (int i {}; i<n; i++){
                 TreeNode* node = q.front();
                 q.pop();
 
-                level.push_back(node->val);
+                if (i==n-1){
+                    result.push_back(node->val);
+                }
+
                 if(node->left){
                     q.push(node->left);
                 }
@@ -35,7 +37,6 @@ public:
                     q.push(node->right);
                 }
             }
-            result.push_back(level.back());
         }
 
         return result;
