@@ -22,7 +22,7 @@ public:
 
                 std::string new_cons = "";
                 for (int i {}; i < stoi(k); i++){
-                    new_cons = substr + new_cons;
+                    new_cons += substr;
                 }
 
                 st.push(new_cons);
